@@ -1,0 +1,2976 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILMORA — Learn More. Achieve More.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       ILMORA DESIGN SYSTEM & THEME TOKENS (LIGHT & DARK MODE)
+       Brand: ILMORA — "LEARN MORE. ACHIEVE MORE."
+       ===================================================================== */
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-muted: #f4f6fb;
+      --bg-subtle: #eef1f8;
+      --bg-hover: #e4e9f5;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+
+      --text-navy: #0f172a;
+      --text-body: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+
+      --primary: #5b3df5;
+      --primary-hover: #4729df;
+      --primary-soft: rgba(91, 61, 245, 0.11);
+      --accent-blue: #2563eb;
+      --accent-teal: #0d9488;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --success: #16a34a;
+
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.11);
+      --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --header-h: 72px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0f19;
+      --bg-surface: #121826;
+      --bg-muted: #192234;
+      --bg-subtle: #1f2a40;
+      --bg-hover: #283652;
+      --bg-glass: rgba(11, 15, 25, 0.9);
+
+      --text-navy: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-inverse: #0b0f19;
+
+      --primary: #7c63ff;
+      --primary-hover: #674cf5;
+      --primary-soft: rgba(124, 99, 255, 0.16);
+      --accent-blue: #3b82f6;
+      --accent-teal: #2dd4bf;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --success: #4ade80;
+
+      --border-color: #243049;
+      --border-strong: #364769;
+
+      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.55;
+      font-size: 15px;
+      overflow-x: hidden;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       STICKY HEADER & NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      height: var(--header-h);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.24rem;
+      letter-spacing: -0.025em;
+      color: var(--text-navy);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.18s var(--ease);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-navy);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.18s var(--ease);
+    }
+
+    .icon-action-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .count-dot {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .count-dot.hidden {
+      display: none;
+    }
+
+    .lang-select {
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(91, 61, 245, 0.28);
+      transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), opacity 0.16s var(--ease);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(91, 61, 245, 0.36);
+    }
+
+    .btn-secondary {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--text-navy);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-muted);
+      color: var(--text-navy);
+    }
+
+    /* =====================================================================
+       WORKSPACE SUB-BAR & VIEW SWITCHER
+       ===================================================================== */
+    .workspace-bar {
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 0;
+    }
+
+    .workspace-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ws-tab {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.16s var(--ease);
+    }
+
+    .ws-tab:hover {
+      background: var(--bg-surface);
+      color: var(--text-navy);
+    }
+
+    .ws-tab.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .demo-disclaimer-pill {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .view-section {
+      display: none;
+      padding: 28px 0 64px;
+      animation: fadeSlide 0.24s var(--ease);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       HERO SECTION
+       ===================================================================== */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--bg-muted) 0%, var(--bg-subtle) 55%, rgba(91, 61, 245, 0.08) 100%);
+      border: 1px solid var(--border-color);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 34px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-navy);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+
+    .hero-search-wrap {
+      position: relative;
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .hero-search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 6px 6px 6px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    .hero-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .search-suggestions-box {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      padding: 10px;
+      display: none;
+    }
+
+    .search-suggestions-box.open {
+      display: block;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .suggestion-item:hover {
+      background: var(--bg-muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-navy);
+    }
+
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-showcase {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-showcase img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-showcase-caption {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+    }
+
+    /* =====================================================================
+       CATEGORIES & FILTER BAR
+       ===================================================================== */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-navy);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.16s var(--ease);
+    }
+
+    .cat-pill:hover {
+      background: var(--bg-hover);
+      color: var(--text-navy);
+    }
+
+    .cat-pill.active {
+      background: var(--text-navy);
+      color: var(--bg-page);
+      border-color: var(--text-navy);
+    }
+
+    .filters-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .filter-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .select-control, .input-control {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      width: 100%;
+    }
+
+    .textarea-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    /* =====================================================================
+       COURSE CARDS GRID
+       ===================================================================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .course-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .course-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .course-card:hover .course-thumb {
+      transform: scale(1.04);
+    }
+
+    .badge-bestseller {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-amber);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .badge-free {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-teal);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .wishlist-heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .wishlist-heart-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .wishlist-heart-btn.active {
+      color: var(--accent-rose);
+    }
+
+    .course-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .course-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .course-cat-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .course-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-navy);
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .course-instructor {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .course-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .rating-stars {
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .course-specs {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .course-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-current {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-navy);
+    }
+
+    .price-old {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       DASHBOARDS, PLAYER, LIVE CLASSES & INSTRUCTORS
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .kpi-card strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-navy);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-teal));
+      border-radius: var(--radius-pill);
+      transition: width 0.25s var(--ease);
+    }
+
+    .player-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .curriculum-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      max-height: 640px;
+      overflow-y: auto;
+    }
+
+    .lesson-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .lesson-item:hover {
+      background: var(--bg-muted);
+    }
+
+    .lesson-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .player-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-box {
+      background: #05070d;
+      position: relative;
+    }
+
+    .video-box video {
+      width: 100%;
+      max-height: 440px;
+      display: block;
+      background: #05070d;
+    }
+
+    .player-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--bg-muted);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .player-body {
+      padding: 18px 20px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .sub-tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .instructor-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .instructor-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .instructor-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 2px solid var(--primary-soft);
+      background: var(--bg-subtle);
+    }
+
+    /* =====================================================================
+       MODALS, CART DRAWER & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(8, 12, 22, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-muted);
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      z-index: 250;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cart-drawer.open {
+      display: flex;
+    }
+
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      background: var(--text-navy);
+      color: var(--bg-page);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-muted);
+      padding: 28px 0;
+      margin-top: 40px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (4K, DESKTOP, TABLET, MOBILE)
+       ===================================================================== */
+    @media (min-width: 1700px) {
+      .courses-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-nav-toggle {
+        display: inline-flex;
+      }
+      .courses-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .player-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        padding: 0 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Menu">☰</button>
+        <a href="#home" class="brand-link" id="brandHomeLink">
+          <span class="brand-badge" aria-hidden="true">I</span>
+          <span>ILMORA</span>
+        </a>
+        <nav class="nav-links" id="desktopNav" aria-label="Primary navigation">
+          <button class="nav-btn active" data-view="catalog" data-i18n="navHome" type="button">Bosh sahifa</button>
+          <button class="nav-btn" data-view="catalog" data-i18n="navCourses" type="button">Kurslar</button>
+          <button class="nav-btn" data-view="instructors" data-i18n="navInstructors" type="button">O'qituvchilar</button>
+          <button class="nav-btn" data-view="live" data-i18n="navLive" type="button">Jonli darslar</button>
+          <button class="nav-btn" data-view="student" data-i18n="navMyLearning" type="button">Mening ta'limim</button>
+          <button class="nav-btn" data-view="teacher" data-i18n="navTeacher" type="button">Ustoz paneli</button>
+          <button class="nav-btn" data-view="admin" data-i18n="navAdmin" type="button">Admin</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <select id="langSelect" class="lang-select" aria-label="Language selector">
+          <option value="uz">🇺🇿 O'zbekcha</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ru">🇷🇺 Русский</option>
+        </select>
+
+        <button class="icon-action-btn" id="themeToggleBtn" type="button" aria-label="Toggle theme" title="Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="icon-action-btn" id="notifOpenBtn" type="button" aria-label="Notifications">
+          <span>🔔</span>
+          <span class="count-dot" id="notifCountDot">2</span>
+        </button>
+
+        <button class="icon-action-btn" id="cartOpenBtn" type="button" aria-label="Shopping cart">
+          <span>🛒</span>
+          <span data-i18n="cart">Savat</span>
+          <span class="count-dot hidden" id="cartCountDot">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Sub-bar -->
+  <div class="workspace-bar">
+    <div class="container workspace-bar-inner">
+      <div class="workspace-tabs" id="workspaceTabs">
+        <button class="ws-tab active" data-view="catalog" data-i18n="wsCatalog" type="button">Kurslar katalogi</button>
+        <button class="ws-tab" data-view="player" data-i18n="wsPlayer" type="button">Video pleyer</button>
+        <button class="ws-tab" data-view="student" data-i18n="wsStudent" type="button">Talaba kabineti</button>
+        <button class="ws-tab" data-view="teacher" data-i18n="wsTeacher" type="button">O'qituvchi kabineti</button>
+        <button class="ws-tab" data-view="live" data-i18n="wsLive" type="button">Jonli darslar</button>
+        <button class="ws-tab" data-view="instructors" data-i18n="wsInstructors" type="button">Mutaxassislar</button>
+        <button class="ws-tab" data-view="admin" data-i18n="wsAdmin" type="button">Admin boshqaruvi</button>
+      </div>
+      <div class="demo-disclaimer-pill" data-i18n="demoNote">
+        Demo platforma: to‘lovlar, sertifikatlar va kurslar mahalliy (localStorage) rejimda ishlaydi.
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: HOMEPAGE & COURSE CATALOG
+       ===================================================================== -->
+  <section class="view-section active" id="view-catalog">
+    <div class="container">
+      <!-- Hero Section -->
+      <div class="hero-card">
+        <div>
+          <div class="hero-eyebrow">ILMORA • LEARN MORE. ACHIEVE MORE.</div>
+          <h1 class="hero-title" data-i18n="heroTitle">Kelajagingiz uchun bilim oling!</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Eng yaxshi mutaxassislardan o'rganing va yangi imkoniyatlar eshigini oching.
+          </p>
+
+          <div class="hero-search-wrap">
+            <div class="hero-search-box">
+              <span>🔍</span>
+              <input
+                type="search"
+                id="courseSearchInput"
+                class="hero-search-input"
+                placeholder="Kurs, mavzu yoki ustoz nomini qidiring..."
+                autocomplete="off"
+              />
+              <button class="btn-primary btn-mini" id="heroSearchBtn" type="button" data-i18n="searchBtn">Qidirish</button>
+            </div>
+            <div class="search-suggestions-box" id="searchSuggestionsBox"></div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="heroExploreBtn" type="button" data-i18n="exploreCourses">Kurslarni ko'rish</button>
+            <button class="btn-secondary" id="heroBecomeTeacherBtn" type="button" data-i18n="becomeInstructor">O'qituvchi bo'lish</button>
+            <button class="btn-ghost" id="heroOpenPlayerBtn" type="button" data-i18n="openSamplePlayer">Namuna videodarsni ochish ▶</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>60+</strong>
+              <span data-i18n="statCourses">Amaliy kurslar</span>
+            </div>
+            <div class="stat-box">
+              <strong>10+</strong>
+              <span data-i18n="statInstructors">Tajribali ustozlar</span>
+            </div>
+            <div class="stat-box">
+              <strong>24,800+</strong>
+              <span data-i18n="statStudents">Faol o'quvchilar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <img
+            id="featuredHeroImg"
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+            alt="ILMORA online learning workspace"
+            onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80'"
+          />
+          <div class="hero-showcase-caption">
+            <div>
+              <strong id="featuredHeroTitle" style="display:block; font-size:0.95rem;">Full-Stack Web & JavaScript Masterclass</strong>
+              <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="featuredBadge">Bestseller • Video darslar + Amaliy loyihalar + Sertifikat</span>
+            </div>
+            <button class="btn-primary btn-mini" id="featuredOpenDetailsBtn" type="button" data-i18n="detailsBtn">Batafsil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Pills -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="categoriesTitle">Yo'nalishlar va kategoriyalar</h2>
+          <p class="section-subtitle" data-i18n="categoriesSub">Dasturlash, dizayn, biznes, tillar va boshqa yo‘nalishlardagi kurslar</p>
+        </div>
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+
+      <!-- Multi-Criteria Filter & Sort Bar -->
+      <div class="filters-panel">
+        <div class="filters-grid">
+          <div class="filter-field">
+            <label for="filterCategory" data-i18n="filterCat">Kategoriya</label>
+            <select id="filterCategory" class="select-control"></select>
+          </div>
+          <div class="filter-field">
+            <label for="filterPrice" data-i18n="filterPrice">Narx turi</label>
+            <select id="filterPrice" class="select-control">
+              <option value="all" data-i18n="allOption">Barchasi</option>
+              <option value="free" data-i18n="freeOnly">Bepul kurslar</option>
+              <option value="paid" data-i18n="paidOnly">Pullik kurslar</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterLevel" data-i18n="filterLevel">Daraja</label>
+            <select id="filterLevel" class="select-control">
+              <option value="all" data-i18n="allOption">Barchasi</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterRating" data-i18n="filterRating">Reyting</label>
+            <select id="filterRating" class="select-control">
+              <option value="0">4.0+</option>
+              <option value="4.5">4.5+</option>
+              <option value="4.8">4.8+</option>
+              <option value="0" selected data-i18n="allOption">Barchasi</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterLang" data-i18n="filterLang">Kurs tili</label>
+            <select id="filterLang" class="select-control">
+              <option value="all" data-i18n="allOption">Barchasi</option>
+              <option value="UZ">O'zbek (UZ)</option>
+              <option value="EN">English (EN)</option>
+              <option value="RU">Русский (RU)</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterSort" data-i18n="filterSort">Saralash</label>
+            <select id="filterSort" class="select-control">
+              <option value="popular" data-i18n="sortPopular">Eng ommabop</option>
+              <option value="rating" data-i18n="sortRating">Yuqori reyting</option>
+              <option value="priceAsc" data-i18n="sortPriceLow">Arzonroq narx</option>
+              <option value="priceDesc" data-i18n="sortPriceHigh">Qimmatroq narx</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:10px; flex-wrap:wrap;">
+          <span id="catalogCountText" style="font-size:0.84rem; color:var(--text-muted);"></span>
+          <button class="btn-ghost" id="resetCatalogFiltersBtn" type="button" data-i18n="resetFilters">Filtrlarni tozalash</button>
+        </div>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 2: VIDEO COURSE PLAYER, CURRICULUM, NOTES, Q&A, QUIZ & CERTIFICATE
+       ===================================================================== -->
+  <section class="view-section" id="view-player">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="playerCourseTitle">Complete JavaScript & Web Foundations</h2>
+          <p class="section-subtitle" id="playerCourseMeta">Instructor • Progress: 0%</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" id="prevLessonBtn" type="button">← Oldingi dars</button>
+          <button class="btn-primary" id="nextLessonBtn" type="button">Keyingi dars →</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="playerProgressBar" style="width:0%;"></div>
+      </div>
+
+      <div class="player-layout">
+        <!-- Left Curriculum -->
+        <aside class="curriculum-panel" aria-label="Course curriculum">
+          <h3 style="font-size:1rem; font-weight:700; margin-bottom:10px;" data-i18n="curriculumTitle">Darslar rejasi</h3>
+          <div id="curriculumLessonsList"></div>
+        </aside>
+
+        <!-- Center Video + Tabs -->
+        <div class="player-stage">
+          <div class="video-box">
+            <video id="courseVideoElement" controls preload="metadata">
+              <source id="courseVideoSource" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <div>
+              <strong id="currentLessonTitle" style="font-size:0.95rem;">1.1 Course Welcome & Setup</strong>
+              <div id="currentLessonDesc" style="font-size:0.8rem; color:var(--text-muted);"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="font-size:0.8rem; font-weight:600;">Speed:</label>
+              <select id="playbackSpeedSelect" class="select-control" style="width:auto; height:34px;">
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+              <button class="btn-secondary btn-mini" id="markLessonCompleteBtn" type="button">✓ Darsni tugallash</button>
+            </div>
+          </div>
+
+          <div class="player-body">
+            <div class="sub-tabs" id="playerSubTabs">
+              <button class="sub-tab-btn active" data-ptab="notes" type="button">Qaydlar (Notes)</button>
+              <button class="sub-tab-btn" data-ptab="qa" type="button">Savol-javob (Q&A)</button>
+              <button class="sub-tab-btn" data-ptab="quiz" type="button">Test / Quiz</button>
+              <button class="sub-tab-btn" data-ptab="certificate" type="button">Sertifikat (Demo)</button>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="ptab-notes" class="player-tab-pane">
+              <textarea id="lessonNotesTextarea" class="textarea-control" rows="4" placeholder="Dars davomida muhim fikrlarni yozib boring..."></textarea>
+              <div style="margin-top:8px;">
+                <button class="btn-primary btn-mini" id="saveLessonNoteBtn" type="button">Qaydni saqlash</button>
+              </div>
+            </div>
+
+            <!-- Q&A Tab -->
+            <div id="ptab-qa" class="player-tab-pane" style="display:none;">
+              <form id="qaQuestionForm" style="display:flex; gap:8px; margin-bottom:12px;">
+                <input type="text" id="qaQuestionInput" class="input-control" placeholder="Ustozga savol bering..." required />
+                <button class="btn-primary btn-mini" type="submit">Yuborish</button>
+              </form>
+              <ul id="qaList" style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:0.86rem;"></ul>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div id="ptab-quiz" class="player-tab-pane" style="display:none;">
+              <div id="quizContainer"></div>
+            </div>
+
+            <!-- Certificate Tab -->
+            <div id="ptab-certificate" class="player-tab-pane" style="display:none;">
+              <div class="panel-card" style="text-align:center; border-style:dashed;">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase;">ILMORA DEMO CERTIFICATE OF COMPLETION</div>
+                <h3 id="certCourseName" style="font-family:var(--font-display); font-size:1.25rem; margin:8px 0;"></h3>
+                <p style="font-size:0.88rem; color:var(--text-secondary);">
+                  Talaba: <strong id="certStudentName">Azizbek Karimov</strong> • ID: <strong id="certCode">ILM-DEMO-2026</strong>
+                </p>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+                  Mahalliy namuna sertifikati (haqiqiy rasmiy tasdiqlash uchun backend bazasi talab qilinadi).
+                </p>
+                <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button class="btn-primary btn-mini" id="printCertificateBtn" type="button">Chop etish / Print</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 3: STUDENT DASHBOARD (MY LEARNING, WISHLIST, CERTIFICATES)
+       ===================================================================== -->
+  <section class="view-section" id="view-student">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="studentTitle">Talaba kabineti</h2>
+          <p class="section-subtitle" data-i18n="studentSub">Yozilgan kurslar, o‘rganish jarayoni va saralangan kurslar</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span data-i18n="kpiEnrolled">Yozilgan kurslar</span>
+          <strong id="kpiEnrolledCount">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiWishlist">Saralanganlar (Wishlist)</span>
+          <strong id="kpiWishlistCount">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiStreak">O‘rganish seriyasi</span>
+          <strong>7 kun 🔥</strong>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiHours">Haftalik vaqt</span>
+          <strong>8.5 soat</strong>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-display); font-size:1.15rem; margin-bottom:12px;" data-i18n="enrolledCoursesHeading">Mening kurslarim</h3>
+      <div class="courses-grid" id="enrolledCoursesGrid" style="margin-bottom:28px;"></div>
+
+      <h3 style="font-family:var(--font-display); font-size:1.15rem; margin-bottom:12px;" data-i18n="wishlistHeading">Saralangan kurslar (Wishlist)</h3>
+      <div class="courses-grid" id="wishlistCoursesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 4: TEACHER DASHBOARD & COURSE CREATION WIZARD
+       ===================================================================== -->
+  <section class="view-section" id="view-teacher">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="teacherTitle">O'qituvchi kabineti & Kurs yaratish</h2>
+          <p class="section-subtitle" data-i18n="teacherSub">Yangi kurs yarating, narx va darajani belgilang, daromad va statistika ko‘ring</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Jami o‘quvchilar (Demo)</span>
+          <strong id="teacherTotalStudents">4,320</strong>
+        </div>
+        <div class="kpi-card">
+          <span>O‘rtacha reyting</span>
+          <strong>4.88 ★</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Yaratilgan kurslar</span>
+          <strong id="teacherCreatedCount">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Jami tushum (Demo)</span>
+          <strong>$18,450</strong>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <form class="panel-card" id="createCourseForm">
+          <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:12px;">Yangi kurs yaratish (Wizard)</h3>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <input type="text" id="newCourseTitle" class="input-control" placeholder="Kurs nomi (masalan: Python & AI Amaliy Kurs)" required />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <select id="newCourseCategory" class="select-control"></select>
+              <select id="newCourseLevel" class="select-control">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <input type="number" id="newCoursePrice" class="input-control" placeholder="Narx ($)" min="0" max="500" value="29" required />
+              <select id="newCourseLang" class="select-control">
+                <option value="UZ">O'zbek (UZ)</option>
+                <option value="EN">English (EN)</option>
+                <option value="RU">Русский (RU)</option>
+              </select>
+            </div>
+            <textarea id="newCourseDesc" class="textarea-control" rows="3" placeholder="Kurs tavsifi va o‘rganiladigan ko‘nikmalar..."></textarea>
+            <p style="font-size:0.76rem; color:var(--text-muted);">
+              Eslatma: Haqiqiy video fayllarni doimiy saqlash va striming uchun backend va bulutli xotira (cloud storage) infratuzilmasi zarur.
+            </p>
+            <button type="submit" class="btn-primary">Kursni nashr etish (Demo)</button>
+          </div>
+        </form>
+
+        <div class="panel-card">
+          <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:12px;">Siz qo‘shgan kurslar</h3>
+          <div id="teacherCoursesList" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 5: LIVE CLASSES
+       ===================================================================== -->
+  <section class="view-section" id="view-live">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="liveTitle">Jonli darslar jadvali</h2>
+          <p class="section-subtitle" data-i18n="liveSub">Ustozlar bilan interaktiv sessiyalarga ro‘yxatdan o‘ting (Demo jadval)</p>
+        </div>
+      </div>
+      <div class="instructors-grid" id="liveClassesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 6: INSTRUCTORS MARKETPLACE
+       ===================================================================== -->
+  <section class="view-section" id="view-instructors">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="instructorsTitle">Tajribali mutaxassislar</h2>
+          <p class="section-subtitle" data-i18n="instructorsSub">Kurs mualliflari bilan tanishing va ularga obuna bo‘ling</p>
+        </div>
+      </div>
+      <div class="instructors-grid" id="instructorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIEW 7: ADMIN DASHBOARD
+       ===================================================================== -->
+  <section class="view-section" id="view-admin">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="adminTitle">Admin boshqaruv paneli</h2>
+          <p class="section-subtitle" data-i18n="adminSub">Platforma ko‘rsatkichlari, kurslar holati va buyurtmalar (Demo)</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Jami foydalanuvchilar</span>
+          <strong>24,810</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Jami kurslar</span>
+          <strong id="adminTotalCourses">60</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Demo buyurtmalar</span>
+          <strong id="adminOrdersCount">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Tugallanish darajasi</span>
+          <strong>78.4%</strong>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-family:var(--font-display); font-size:1.05rem; margin-bottom:10px;">Oxirgi simulyatsiya qilingan buyurtmalar (Demo)</h3>
+        <div id="adminOrdersList" style="font-size:0.86rem; color:var(--text-secondary);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SHOPPING CART DRAWER & DEMO CHECKOUT
+       ===================================================================== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div>
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="font-family:var(--font-display); font-size:1.15rem;" data-i18n="cart">Savat</h3>
+        <button class="btn-ghost" id="closeCartBtn" type="button">✕</button>
+      </div>
+      <div class="cart-items-list" id="cartItemsList"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--border-color); padding-top:12px;">
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <input type="text" id="couponInput" class="input-control" placeholder="Kupon: ILMORA20" />
+        <button class="btn-secondary btn-mini" id="applyCouponBtn" type="button">Qo‘llash</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+        <span>Jami (Demo):</span>
+        <span id="cartTotalPrice">$0</span>
+      </div>
+      <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
+        Faqat simulyatsiya to‘lovi. Haqiqiy karta ma’lumotlarini kiritmang.
+      </p>
+      <button class="btn-primary" id="demoCheckoutBtn" style="width:100%;" type="button" data-i18n="checkoutDemo">Demo to‘lovni yakunlash</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       COURSE DETAILS MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="courseModalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle">
+      <button class="modal-close" id="closeCourseModalBtn" type="button">✕</button>
+      <img id="modalCourseImg" src="" alt="" style="width:100%; max-height:260px; object-fit:cover; border-radius:var(--radius-md); margin-bottom:14px;" />
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <span class="course-cat-label" id="modalCourseCat"></span>
+        <span id="modalCourseRating" class="rating-stars"></span>
+      </div>
+      <h2 id="modalCourseTitle" style="font-family:var(--font-display); font-size:1.4rem; margin:6px 0;"></h2>
+      <p id="modalCourseInstructor" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;"></p>
+      <p id="modalCourseDesc" style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:14px;"></p>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:12px; border-top:1px solid var(--border-color);">
+        <strong id="modalCoursePrice" style="font-size:1.25rem; font-family:var(--font-display);"></strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" id="modalWishlistBtn" type="button">♡ Wishlist</button>
+          <button class="btn-secondary" id="modalAddCartBtn" type="button" data-i18n="addToCart">Savatga qo'shish</button>
+          <button class="btn-primary" id="modalWatchNowBtn" type="button" data-i18n="startLearning">Darsni boshlash ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-display); color:var(--text-navy);">ILMORA</strong> — <span data-i18n="tagline">LEARN MORE. ACHIEVE MORE.</span>
+      </div>
+      <div data-i18n="footerNote">
+        © 2026 ILMORA Education Platform (Demo). Ko‘p tilli interfeys: UZ / EN / RU.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       1. GLOBAL TRANSLATION DICTIONARY (UZ DEFAULT, EN, RU)
+       ===================================================================== */
+    const TRANSLATIONS = {
+      uz: {
+        navHome: 'Bosh sahifa',
+        navCourses: 'Kurslar',
+        navInstructors: 'O\'qituvchilar',
+        navLive: 'Jonli darslar',
+        navMyLearning: 'Mening ta\'limim',
+        navTeacher: 'Ustoz paneli',
+        navAdmin: 'Admin',
+        wsCatalog: 'Kurslar katalogi',
+        wsPlayer: 'Video pleyer',
+        wsStudent: 'Talaba kabineti',
+        wsTeacher: 'O\'qituvchi kabineti',
+        wsLive: 'Jonli darslar',
+        wsInstructors: 'Mutaxassislar',
+        wsAdmin: 'Admin boshqaruvi',
+        demoNote: 'Demo platforma: to‘lovlar, sertifikatlar va kurslar mahalliy (localStorage) rejimda ishlaydi.',
+        heroTitle: 'Kelajagingiz uchun bilim oling!',
+        heroSubtitle: 'Eng yaxshi mutaxassislardan o\'rganing va yangi imkoniyatlar eshigini oching.',
+        searchPlaceholder: 'Kurs, mavzu yoki ustoz nomini qidiring...',
+        searchBtn: 'Qidirish',
+        exploreCourses: 'Kurslarni ko\'rish',
+        becomeInstructor: 'O\'qituvchi bo\'lish',
+        openSamplePlayer: 'Namuna videodarsni ochish ▶',
+        statCourses: 'Amaliy kurslar',
+        statInstructors: 'Tajribali ustozlar',
+        statStudents: 'Faol o\'quvchilar',
+        featuredBadge: 'Bestseller • Video darslar + Amaliy loyihalar + Sertifikat',
+        detailsBtn: 'Batafsil',
+        categoriesTitle: 'Yo\'nalishlar va kategoriyalar',
+        categoriesSub: 'Dasturlash, dizayn, biznes, tillar va boshqa yo‘nalishlardagi kurslar',
+        filterCat: 'Kategoriya',
+        filterPrice: 'Narx turi',
+        filterLevel: 'Daraja',
+        filterRating: 'Reyting',
+        filterLang: 'Kurs tili',
+        filterSort: 'Saralash',
+        allOption: 'Barchasi',
+        freeOnly: 'Bepul kurslar',
+        paidOnly: 'Pullik kurslar',
+        sortPopular: 'Eng ommabop',
+        sortRating: 'Yuqori reyting',
+        sortPriceLow: 'Arzonroq narx',
+        sortPriceHigh: 'Qimmatroq narx',
+        resetFilters: 'Filtrlarni tozalash',
+        cart: 'Savat',
+        addToCart: 'Savatga qo\'shish',
+        startLearning: 'Darsni boshlash ▶',
+        checkoutDemo: 'Demo to‘lovni yakunlash',
+        curriculumTitle: 'Darslar rejasi',
+        studentTitle: 'Talaba kabineti',
+        studentSub: 'Yozilgan kurslar, o‘rganish jarayoni va saralangan kurslar',
+        kpiEnrolled: 'Yozilgan kurslar',
+        kpiWishlist: 'Saralanganlar (Wishlist)',
+        kpiStreak: 'O‘rganish seriyasi',
+        kpiHours: 'Haftalik vaqt',
+        enrolledCoursesHeading: 'Mening kurslarim',
+        wishlistHeading: 'Saralangan kurslar (Wishlist)',
+        teacherTitle: 'O\'qituvchi kabineti & Kurs yaratish',
+        teacherSub: 'Yangi kurs yarating, narx va darajani belgilang, daromad va statistika ko‘ring',
+        liveTitle: 'Jonli darslar jadvali',
+        liveSub: 'Ustozlar bilan interaktiv sessiyalarga ro‘yxatdan o‘ting (Demo jadval)',
+        instructorsTitle: 'Tajribali mutaxassislar',
+        instructorsSub: 'Kurs mualliflari bilan tanishing va ularga obuna bo‘ling',
+        adminTitle: 'Admin boshqaruv paneli',
+        adminSub: 'Platforma ko‘rsatkichlari, kurslar holati va buyurtmalar (Demo)',
+        tagline: 'LEARN MORE. ACHIEVE MORE.',
+        footerNote: '© 2026 ILMORA Education Platform (Demo). Ko‘p tilli interfeys: UZ / EN / RU.'
+      },
+      en: {
+        navHome: 'Home',
+        navCourses: 'Courses',
+        navInstructors: 'Instructors',
+        navLive: 'Live Classes',
+        navMyLearning: 'My Learning',
+        navTeacher: 'Teacher Studio',
+        navAdmin: 'Admin',
+        wsCatalog: 'Course Catalog',
+        wsPlayer: 'Video Player',
+        wsStudent: 'Student Dashboard',
+        wsTeacher: 'Teacher Dashboard',
+        wsLive: 'Live Classes',
+        wsInstructors: 'Instructors',
+        wsAdmin: 'Admin Panel',
+        demoNote: 'Demo mode: payments, certificates, and courses are simulated in localStorage.',
+        heroTitle: 'Build Skills for Your Future!',
+        heroSubtitle: 'Learn from experienced specialists and unlock new career opportunities.',
+        searchPlaceholder: 'Search courses, topics, or instructors...',
+        searchBtn: 'Search',
+        exploreCourses: 'Explore Courses',
+        becomeInstructor: 'Become an Instructor',
+        openSamplePlayer: 'Open Sample Video Lesson ▶',
+        statCourses: 'Practical Courses',
+        statInstructors: 'Expert Instructors',
+        statStudents: 'Active Learners',
+        featuredBadge: 'Bestseller • Video Lessons + Projects + Certificate',
+        detailsBtn: 'Details',
+        categoriesTitle: 'Categories & Tracks',
+        categoriesSub: 'Courses across programming, design, business, languages, and more',
+        filterCat: 'Category',
+        filterPrice: 'Price',
+        filterLevel: 'Difficulty',
+        filterRating: 'Rating',
+        filterLang: 'Language',
+        filterSort: 'Sort By',
+        allOption: 'All',
+        freeOnly: 'Free Courses',
+        paidOnly: 'Paid Courses',
+        sortPopular: 'Most Popular',
+        sortRating: 'Highest Rated',
+        sortPriceLow: 'Price: Low to High',
+        sortPriceHigh: 'Price: High to Low',
+        resetFilters: 'Reset Filters',
+        cart: 'Cart',
+        addToCart: 'Add to Cart',
+        startLearning: 'Start Learning ▶',
+        checkoutDemo: 'Complete Demo Checkout',
+        curriculumTitle: 'Course Curriculum',
+        studentTitle: 'Student Dashboard',
+        studentSub: 'Enrolled courses, progress tracking, and saved wishlist',
+        kpiEnrolled: 'Enrolled Courses',
+        kpiWishlist: 'Wishlist',
+        kpiStreak: 'Learning Streak',
+        kpiHours: 'Weekly Hours',
+        enrolledCoursesHeading: 'My Enrolled Courses',
+        wishlistHeading: 'Saved Wishlist',
+        teacherTitle: 'Teacher Dashboard & Course Creator',
+        teacherSub: 'Create courses, set pricing and difficulty, and monitor demo analytics',
+        liveTitle: 'Upcoming Live Classes',
+        liveSub: 'Register for interactive sessions with instructors (Demo schedule)',
+        instructorsTitle: 'Featured Instructors',
+        instructorsSub: 'Explore course creators and follow their updates',
+        adminTitle: 'Admin Dashboard',
+        adminSub: 'Platform metrics, course catalog overview, and demo orders',
+        tagline: 'LEARN MORE. ACHIEVE MORE.',
+        footerNote: '© 2026 ILMORA Education Platform (Demo). Multilingual UI: UZ / EN / RU.'
+      },
+      ru: {
+        navHome: 'Главная',
+        navCourses: 'Курсы',
+        navInstructors: 'Преподаватели',
+        navLive: 'Живые занятия',
+        navMyLearning: 'Моё обучение',
+        navTeacher: 'Кабинет автора',
+        navAdmin: 'Админ',
+        wsCatalog: 'Каталог курсов',
+        wsPlayer: 'Видеоплеер',
+        wsStudent: 'Кабинет студента',
+        wsTeacher: 'Кабинет преподавателя',
+        wsLive: 'Живые занятия',
+        wsInstructors: 'Преподаватели',
+        wsAdmin: 'Админ-панель',
+        demoNote: 'Демо-режим: платежи, сертификаты и курсы сохраняются локально в localStorage.',
+        heroTitle: 'Получайте знания для будущего!',
+        heroSubtitle: 'Учитесь у лучших специалистов и открывайте новые возможности.',
+        searchPlaceholder: 'Поиск курсов, тем или преподавателей...',
+        searchBtn: 'Найти',
+        exploreCourses: 'Смотреть курсы',
+        becomeInstructor: 'Стать преподавателем',
+        openSamplePlayer: 'Открыть пример урока ▶',
+        statCourses: 'Практических курсов',
+        statInstructors: 'Опытных авторов',
+        statStudents: 'Активных студентов',
+        featuredBadge: 'Бестселлер • Видеоуроки + Практика + Сертификат',
+        detailsBtn: 'Подробнее',
+        categoriesTitle: 'Направления и категории',
+        categoriesSub: 'Курсы по программированию, дизайну, бизнесу, языкам и другим темам',
+        filterCat: 'Категория',
+        filterPrice: 'Цена',
+        filterLevel: 'Уровень',
+        filterRating: 'Рейтинг',
+        filterLang: 'Язык курса',
+        filterSort: 'Сортировка',
+        allOption: 'Все',
+        freeOnly: 'Бесплатные',
+        paidOnly: 'Платные',
+        sortPopular: 'Популярные',
+        sortRating: 'Высокий рейтинг',
+        sortPriceLow: 'Сначала дешевле',
+        sortPriceHigh: 'Сначала дороже',
+        resetFilters: 'Сбросить фильтры',
+        cart: 'Корзина',
+        addToCart: 'В корзину',
+        startLearning: 'Начать урок ▶',
+        checkoutDemo: 'Оформить демо-заказ',
+        curriculumTitle: 'Программа курса',
+        studentTitle: 'Кабинет студента',
+        studentSub: 'Зачисленные курсы, прогресс обучения и избранное',
+        kpiEnrolled: 'Мои курсы',
+        kpiWishlist: 'Избранное',
+        kpiStreak: 'Серия занятий',
+        kpiHours: 'Часов в неделю',
+        enrolledCoursesHeading: 'Зачисленные курсы',
+        wishlistHeading: 'Избранные курсы (Wishlist)',
+        teacherTitle: 'Кабинет преподавателя и создание курса',
+        teacherSub: 'Создавайте курсы, задавайте цену и уровень, смотрите демо-аналитику',
+        liveTitle: 'Расписание живых занятий',
+        liveSub: 'Записывайтесь на интерактивные эфиры с преподавателями (Демо)',
+        instructorsTitle: 'Преподаватели платформы',
+        instructorsSub: 'Знакомьтесь с авторами курсов и подписывайтесь на обновления',
+        adminTitle: 'Панель администратора',
+        adminSub: 'Показатели платформы, курсы и демо-заказы',
+        tagline: 'LEARN MORE. ACHIEVE MORE.',
+        footerNote: '© 2026 ILMORA Education Platform (Demo). Мультиязычный интерфейс: UZ / EN / RU.'
+      }
+    };
+
+    /* =====================================================================
+       2. 10 DEMO INSTRUCTORS & 60 REALISTIC DEMO COURSES (18+ CATEGORIES)
+       ===================================================================== */
+    const INSTRUCTORS = [
+      { id: 'inst-1', name: 'Jasur Rustamov', role: 'Senior Full-Stack & JS Architect', students: '8,420', courses: 8, rating: 4.9, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80', bio: '10+ years building web platforms and mentoring developers.' },
+      { id: 'inst-2', name: 'Madina Karimova', role: 'Lead Product & UI/UX Designer', students: '6,190', courses: 7, rating: 4.9, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80', bio: 'Design systems specialist focused on intuitive interfaces and Figma workflows.' },
+      { id: 'inst-3', name: 'Timur Alimov', role: 'AI & Data Science Engineer', students: '5,740', courses: 6, rating: 4.8, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80', bio: 'Practical machine learning, Python analytics, and applied AI systems.' },
+      { id: 'inst-4', name: 'Elena Morozova', role: 'Business Strategy & Finance Mentor', students: '4,890', courses: 6, rating: 4.8, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80', bio: 'Startup advisor, financial modeling educator, and growth strategist.' },
+      { id: 'inst-5', name: 'Farrukh Saidov', role: 'Mobile & Cross-Platform Developer', students: '5,120', courses: 6, rating: 4.8, avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80', bio: 'Architecting responsive mobile apps and backend APIs.' },
+      { id: 'inst-6', name: 'Dildora Usmanova', role: 'International Language Educator', students: '7,310', courses: 6, rating: 4.9, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80', bio: 'Certified language coach helping learners achieve fluency.' },
+      { id: 'inst-7', name: 'Sardor Normatov', role: 'Cybersecurity & Cloud Specialist', students: '3,980', courses: 5, rating: 4.7, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80', bio: 'Network defense, ethical security auditing, and cloud resilience.' },
+      { id: 'inst-8', name: 'Nargiza Tursunova', role: '3D Artist & Motion Director', students: '4,210', courses: 5, rating: 4.8, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80', bio: '3D environments, product renders, and commercial video editing.' },
+      { id: 'inst-9', name: 'Bobur Iskandarov', role: 'Digital Marketing & Sales Lead', students: '4,650', courses: 6, rating: 4.7, avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80', bio: 'Performance marketing, analytics funnels, and B2B/B2C sales.' },
+      { id: 'inst-10', name: 'Kamola Azizova', role: 'Photography & Productivity Coach', students: '3,540', courses: 5, rating: 4.8, avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80', bio: 'Editorial photography, visual storytelling, and personal productivity.' }
+    ];
+
+    const CATEGORY_BLUEPRINTS = [
+      { cat: 'Programming', img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Web Development', img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Artificial Intelligence', img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Data Science', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'UI/UX Design', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Graphic Design', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80' },
+      { cat: '3D Design', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Business', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Marketing', img: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Financial Literacy', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'English', img: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Russian', img: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'German', img: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Korean', img: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Turkish', img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Arabic', img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Cybersecurity', img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Mobile Development', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Video Editing', img: 'https://images.unsplash.com/photo-1574717024653-61fd311b46d8?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Photography', img: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Personal Development', img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80' },
+      { cat: 'Excel', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const TOPIC_TITLES = [
+      'Complete Bootcamp & Real Projects',
+      'Practical Foundations to Pro Level',
+      'Hands-On Mastery & Workflows',
+      'Modern Industry Intensive'
+    ];
+
+    const SAMPLE_VIDEOS = [
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'
+    ];
+
+    const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+    const LANGS = ['UZ', 'EN', 'RU'];
+
+    function generateSixtyCourses() {
+      const list = [];
+      for (let i = 0; i < 60; i++) {
+        const bp = CATEGORY_BLUEPRINTS[i % CATEGORY_BLUEPRINTS.length];
+        const inst = INSTRUCTORS[i % INSTRUCTORS.length];
+        const level = LEVELS[i % LEVELS.length];
+        const lang = LANGS[i % LANGS.length];
+        const isFree = i % 7 === 0;
+        const price = isFree ? 0 : 19 + ((i * 7) % 65);
+        const originalPrice = isFree ? 0 : price + 25;
+        const rating = Number((4.5 + ((i % 5) * 0.1)).toFixed(1));
+        const students = 420 + ((i * 173) % 4500);
+        const durationHrs = 6 + ((i * 3) % 28);
+        const lessonsCount = 14 + ((i * 5) % 42);
+        const titleSuffix = TOPIC_TITLES[i % TOPIC_TITLES.length];
+
+        list.push({
+          id: `crs-${i + 1}`,
+          title: `${bp.cat} — ${titleSuffix} #${i + 1}`,
+          category: bp.cat,
+          instructorId: inst.id,
+          instructorName: inst.name,
+          thumbnail: bp.img,
+          videoUrl: SAMPLE_VIDEOS[i % SAMPLE_VIDEOS.length],
+          price,
+          originalPrice,
+          isFree,
+          bestseller: i % 4 === 0 && !isFree,
+          rating,
+          reviews: 65 + ((i * 19) % 850),
+          students,
+          duration: `${durationHrs}h 30m`,
+          lessonsCount,
+          level,
+          language: lang,
+          description: `Structured ${bp.cat} course taught by ${inst.name} with step-by-step lessons, exercises, and practical assignments.`,
+          curriculum: [
+            { id: `l-${i + 1}-1`, title: `1. Introduction to ${bp.cat}`, duration: '08:20' },
+            { id: `l-${i + 1}-2`, title: `2. Core Concepts & Best Practices`, duration: '14:45' },
+            { id: `l-${i + 1}-3`, title: `3. Guided Practical Exercise`, duration: '19:10' },
+            { id: `l-${i + 1}-4`, title: `4. Capstone Project & Summary`, duration: '16:05' }
+          ]
+        });
+      }
+      return list;
+    }
+
+    const INITIAL_COURSES = generateSixtyCourses();
+
+    const LIVE_CLASSES = [
+      { id: 'live-1', title: 'Modern JavaScript & Async Patterns Q&A', instructor: 'Jasur Rustamov', time: 'Today • 19:00 (Tashkent)', seats: '42 spots left' },
+      { id: 'live-2', title: 'Design Systems & Figma Variables Workshop', instructor: 'Madina Karimova', time: 'Tomorrow • 18:30 (Tashkent)', seats: '28 spots left' },
+      { id: 'live-3', title: 'Practical AI Workflows & Prompt Engineering', instructor: 'Timur Alimov', time: 'Friday • 20:00 (Tashkent)', seats: '55 spots left' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Which HTML5 element is used for native video playback in browsers?',
+        options: ['<video>', '<media>', '<stream>', '<movie>'],
+        correct: 0
+      },
+      {
+        q: '2. Which browser API is commonly used for client-side preference persistence in demos?',
+        options: ['sessionStorage only', 'localStorage', 'CSS calc()', 'Canvas 2D'],
+        correct: 1
+      },
+      {
+        q: '3. What makes an online learning path effective for retention?',
+        options: ['Skipping practice', 'Active exercises & spaced review', 'Watching at 2x without notes', 'Memorizing without projects'],
+        correct: 1
+      }
+    ];
+
+    /* =====================================================================
+       3. STORAGE & APPLICATION STATE
+       ===================================================================== */
+    const KEYS = {
+      lang: 'ilmora_lang_v1',
+      theme: 'ilmora_theme_v1',
+      courses: 'ilmora_courses_v1',
+      cart: 'ilmora_cart_v1',
+      wishlist: 'ilmora_wishlist_v1',
+      enrolled: 'ilmora_enrolled_v1',
+      completedLessons: 'ilmora_completed_lessons_v1',
+      notes: 'ilmora_notes_v1',
+      qa: 'ilmora_qa_v1',
+      orders: 'ilmora_orders_v1',
+      registeredLives: 'ilmora_lives_v1'
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // Ignore quota errors in restricted modes
+      }
+    }
+
+    const state = {
+      lang: localStorage.getItem(KEYS.lang) || 'uz',
+      theme: localStorage.getItem(KEYS.theme) || 'light',
+      view: 'catalog',
+      category: 'All',
+      priceFilter: 'all',
+      levelFilter: 'all',
+      ratingFilter: 0,
+      langFilter: 'all',
+      sortBy: 'popular',
+      searchQuery: '',
+      couponDiscount: 0,
+      activeCourseId: 'crs-1',
+      activeLessonIdx: 0,
+      modalCourseId: null,
+
+      courses: loadJson(KEYS.courses, INITIAL_COURSES),
+      cartIds: loadJson(KEYS.cart, ['crs-2']),
+      wishlistIds: loadJson(KEYS.wishlist, ['crs-1', 'crs-3']),
+      enrolledIds: loadJson(KEYS.enrolled, ['crs-1', 'crs-8']),
+      completedLessons: loadJson(KEYS.completedLessons, ['l-1-1']),
+      notes: loadJson(KEYS.notes, {}),
+      qa: loadJson(KEYS.qa, {
+        'crs-1': [{ q: 'Are project files included in this course?', a: 'Yes, sample project steps are covered in the lessons.' }]
+      }),
+      orders: loadJson(KEYS.orders, []),
+      registeredLives: loadJson(KEYS.registeredLives, [])
+    };
+
+    /* =====================================================================
+       4. UI REFERENCES & HELPERS
+       ===================================================================== */
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const box = $('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem(KEYS.theme, state.theme);
+    }
+
+    function applyLanguage() {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.uz;
+      document.documentElement.lang = state.lang;
+      localStorage.setItem(KEYS.lang, state.lang);
+      $('langSelect').value = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      $('courseSearchInput').placeholder = dict.searchPlaceholder;
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `view-${viewName}`);
+      });
+      document.querySelectorAll('.ws-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.getAttribute('data-view') === viewName);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+      });
+
+      if (viewName === 'player') renderPlayer();
+      if (viewName === 'student') renderStudentDashboard();
+      if (viewName === 'teacher') renderTeacherDashboard();
+      if (viewName === 'live') renderLiveClasses();
+      if (viewName === 'instructors') renderInstructors();
+      if (viewName === 'admin') renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       5. CATALOG, CATEGORIES, SEARCH & FILTERS
+       ===================================================================== */
+    function initCategoryControls() {
+      const pillWrap = $('categoryPills');
+      const selectEl = $('filterCategory');
+      const teacherCatEl = $('newCourseCategory');
+
+      const allCats = ['All', ...CATEGORY_BLUEPRINTS.map((b) => b.cat)];
+      pillWrap.innerHTML = allCats
+        .map((c) => `<button class="cat-pill ${state.category === c ? 'active' : ''}" data-cat="${c}" type="button">${c}</button>`)
+        .join('');
+
+      selectEl.innerHTML = allCats
+        .map((c) => `<option value="${c}">${c === 'All' ? (TRANSLATIONS[state.lang]?.allOption || 'All') : c}</option>`)
+        .join('');
+      selectEl.value = state.category;
+
+      teacherCatEl.innerHTML = CATEGORY_BLUEPRINTS.map((b) => `<option value="${b.cat}">${b.cat}</option>`).join('');
+    }
+
+    function getFilteredCourses() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = state.courses.filter((c) => {
+        if (state.category !== 'All' && c.category !== state.category) return false;
+        if (state.priceFilter === 'free' && !c.isFree) return false;
+        if (state.priceFilter === 'paid' && c.isFree) return false;
+        if (state.levelFilter !== 'all' && c.level !== state.levelFilter) return false;
+        if (c.rating < state.ratingFilter) return false;
+        if (state.langFilter !== 'all' && c.language !== state.langFilter) return false;
+        if (q) {
+          const hay = `${c.title} ${c.category} ${c.instructorName} ${c.level}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else if (state.sortBy === 'priceAsc') list.sort((a, b) => a.price - b.price);
+      else if (state.sortBy === 'priceDesc') list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => b.students - a.students);
+
+      return list;
+    }
+
+    function renderCourseCard(c) {
+      const wished = state.wishlistIds.includes(c.id);
+      const enrolled = state.enrolledIds.includes(c.id);
+      const badgeHtml = c.isFree
+        ? `<span class="badge-free">FREE</span>`
+        : c.bestseller
+        ? `<span class="badge-bestseller">Bestseller</span>`
+        : '';
+
+      return `
+        <article class="course-card">
+          <div class="course-thumb-wrap" data-open-details="${c.id}">
+            <img
+              src="${c.thumbnail}"
+              alt="${c.title}"
+              class="course-thumb"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'"
+            />
+            ${badgeHtml}
+            <button
+              class="wishlist-heart-btn ${wished ? 'active' : ''}"
+              data-toggle-wish="${c.id}"
+              type="button"
+              aria-label="Wishlist"
+            >${wished ? '♥' : '♡'}</button>
+          </div>
+          <div class="course-body">
+            <div class="course-meta-top">
+              <span class="course-cat-label">${c.category}</span>
+              <span>${c.language} • ${c.level}</span>
+            </div>
+            <h3 class="course-title" data-open-details="${c.id}">${c.title}</h3>
+            <div class="course-instructor">${c.instructorName}</div>
+            <div class="course-rating-row">
+              <span class="rating-stars">★ ${c.rating}</span>
+              <span style="color:var(--text-muted);">(${c.reviews}) • ${c.students.toLocaleString()}</span>
+            </div>
+            <div class="course-specs">
+              <span>⏱ ${c.duration}</span>
+              <span>🎬 ${c.lessonsCount} lessons</span>
+            </div>
+            <div class="course-footer">
+              <div class="price-wrap">
+                <span class="price-current">${c.isFree ? 'Free' : '$' + c.price}</span>
+                ${!c.isFree ? `<span class="price-old">$${c.originalPrice}</span>` : ''}
+              </div>
+              <div class="card-actions">
+                ${
+                  enrolled
+                    ? `<button class="btn-primary btn-mini" data-watch-course="${c.id}" type="button">Watch ▶</button>`
+                    : c.isFree
+                    ? `<button class="btn-primary btn-mini" data-enroll-free="${c.id}" type="button">Enroll</button>`
+                    : `<button class="btn-primary btn-mini" data-add-cart="${c.id}" type="button">+ Cart</button>`
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredCourses();
+      const shown = list.slice(0, 24);
+      $('catalogCountText').textContent = `Showing ${shown.length} of ${list.length} courses (Total: ${state.courses.length})`;
+      $('coursesGrid').innerHTML = shown.length
+        ? shown.map(renderCourseCard).join('')
+        : `<div class="panel-card" style="grid-column:1/-1; text-align:center;">No courses match your current filters.</div>`;
+
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === state.category);
+      });
+    }
+
+    function renderSearchSuggestions() {
+      const box = $('searchSuggestionsBox');
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) {
+        box.classList.remove('open');
+        return;
+      }
+      const matches = state.courses
+        .filter((c) => c.title.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.instructorName.toLowerCase().includes(q))
+        .slice(0, 5);
+
+      if (!matches.length) {
+        box.classList.remove('open');
+        return;
+      }
+      box.innerHTML = matches
+        .map((m) => `<button class="suggestion-item" data-open-details="${m.id}" type="button"><span>${m.title}</span><span style="color:var(--text-muted); font-size:0.78rem;">${m.category}</span></button>`)
+        .join('');
+      box.classList.add('open');
+    }
+
+    /* =====================================================================
+       6. CART, DEMO CHECKOUT & WISHLIST
+       ===================================================================== */
+    function updateHeaderBadges() {
+      const cartDot = $('cartCountDot');
+      cartDot.textContent = state.cartIds.length;
+      cartDot.classList.toggle('hidden', state.cartIds.length === 0);
+    }
+
+    function renderCartDrawer() {
+      const items = state.cartIds.map((id) => state.courses.find((c) => c.id === id)).filter(Boolean);
+      $('cartItemsList').innerHTML = items.length
+        ? items.map((c) => `
+            <div class="cart-item-row">
+              <div>
+                <strong style="display:block;">${c.title}</strong>
+                <span style="color:var(--text-muted);">$${c.price} • ${c.instructorName}</span>
+              </div>
+              <button class="btn-ghost" data-remove-cart="${c.id}" type="button">✕</button>
+            </div>
+          `).join('')
+        : `<p style="font-size:0.86rem; color:var(--text-muted); text-align:center; padding:24px 0;">Your cart is empty.</p>`;
+
+      const rawSum = items.reduce((acc, c) => acc + c.price, 0);
+      const finalSum = Math.max(0, rawSum * (1 - state.couponDiscount));
+      $('cartTotalPrice').textContent = `$${finalSum.toFixed(2)}`;
+      updateHeaderBadges();
+    }
+
+    /* =====================================================================
+       7. VIDEO PLAYER, NOTES, Q&A, QUIZ & DEMO CERTIFICATE
+       ===================================================================== */
+    function renderPlayer() {
+      const course = state.courses.find((c) => c.id === state.activeCourseId) || state.courses[0];
+      state.activeCourseId = course.id;
+      const lessons = course.curriculum || [];
+      if (state.activeLessonIdx >= lessons.length) state.activeLessonIdx = 0;
+      const lesson = lessons[state.activeLessonIdx] || { id: 'l-def', title: 'Lesson 1', duration: '10:00' };
+
+      $('playerCourseTitle').textContent = course.title;
+      const doneCount = lessons.filter((l) => state.completedLessons.includes(l.id)).length;
+      const pct = lessons.length ? Math.round((doneCount / lessons.length) * 100) : 0;
+      $('playerCourseMeta').textContent = `${course.instructorName} • ${course.category} • Progress: ${pct}%`;
+      $('playerProgressBar').style.width = `${pct}%`;
+
+      $('curriculumLessonsList').innerHTML = lessons.map((l, idx) => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button class="lesson-item ${idx === state.activeLessonIdx ? 'active' : ''}" data-lesson-idx="${idx}" type="button">
+            <span>${done ? '✓' : '▶'} ${l.title}</span>
+            <span style="color:var(--text-muted); font-size:0.76rem;">${l.duration}</span>
+          </button>
+        `;
+      }).join('');
+
+      $('currentLessonTitle').textContent = lesson.title;
+      $('currentLessonDesc').textContent = course.description;
+      const videoEl = $('courseVideoElement');
+      const srcEl = $('courseVideoSource');
+      if (srcEl.getAttribute('src') !== course.videoUrl) {
+        srcEl.setAttribute('src', course.videoUrl);
+        videoEl.load();
+      }
+
+      $('lessonNotesTextarea').value = state.notes[`${course.id}:${lesson.id}`] || '';
+
+      const qaItems = state.qa[course.id] || [];
+      $('qaList').innerHTML = qaItems.map((item) => `
+        <li style="padding:10px; border-radius:var(--radius-sm); background:var(--bg-muted);">
+          <strong>Q: ${item.q}</strong>
+          <div style="color:var(--text-secondary); margin-top:4px;">A: ${item.a}</div>
+        </li>
+      `).join('');
+
+      $('certCourseName').textContent = course.title;
+      $('certCode').textContent = `ILM-${course.id.toUpperCase()}-2026`;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      $('quizContainer').innerHTML = `
+        <form id="quizForm" style="display:flex; flex-direction:column; gap:14px;">
+          ${QUIZ_QUESTIONS.map((item, qIdx) => `
+            <div style="padding:12px; border-radius:var(--radius-sm); background:var(--bg-muted);">
+              <p style="font-weight:600; font-size:0.9rem; margin-bottom:8px;">${item.q}</p>
+              ${item.options.map((opt, oIdx) => `
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-bottom:4px; cursor:pointer;">
+                  <input type="radio" name="q_${qIdx}" value="${oIdx}" />
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          `).join('')}
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary btn-mini">Submit Quiz</button>
+            <span id="quizScoreBadge" style="font-weight:700; font-size:0.88rem; color:var(--primary);"></span>
+          </div>
+        </form>
+      `;
+
+      $('quizForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let score = 0;
+        QUIZ_QUESTIONS.forEach((item, qIdx) => {
+          const picked = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+          if (picked && Number(picked.value) === item.correct) score++;
+        });
+        $('quizScoreBadge').textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+        showToast(`Quiz completed: ${score}/${QUIZ_QUESTIONS.length}`);
+      });
+    }
+
+    /* =====================================================================
+       8. STUDENT, TEACHER, LIVE CLASSES, INSTRUCTORS & ADMIN VIEWS
+       ===================================================================== */
+    function renderStudentDashboard() {
+      $('kpiEnrolledCount').textContent = state.enrolledIds.length;
+      $('kpiWishlistCount').textContent = state.wishlistIds.length;
+
+      const enrolled = state.courses.filter((c) => state.enrolledIds.includes(c.id));
+      $('enrolledCoursesGrid').innerHTML = enrolled.length
+        ? enrolled.map(renderCourseCard).join('')
+        : `<div class="panel-card" style="grid-column:1/-1;">No enrolled courses yet.</div>`;
+
+      const wished = state.courses.filter((c) => state.wishlistIds.includes(c.id));
+      $('wishlistCoursesGrid').innerHTML = wished.length
+        ? wished.map(renderCourseCard).join('')
+        : `<div class="panel-card" style="grid-column:1/-1;">Your wishlist is empty.</div>`;
+    }
+
+    function renderTeacherDashboard() {
+      const customCourses = state.courses.filter((c) => c.id.startsWith('crs-custom-'));
+      $('teacherCreatedCount').textContent = customCourses.length;
+      $('teacherCoursesList').innerHTML = customCourses.length
+        ? customCourses.map((c) => `<div style="padding:10px; border-radius:var(--radius-sm); background:var(--bg-muted);"><strong>${c.title}</strong> • ${c.category} • $${c.price}</div>`).join('')
+        : `<p style="color:var(--text-muted);">Create a new course using the form on the left to preview it in the catalog.</p>`;
+    }
+
+    function renderLiveClasses() {
+      $('liveClassesGrid').innerHTML = LIVE_CLASSES.map((lc) => {
+        const joined = state.registeredLives.includes(lc.id);
+        return `
+          <article class="instructor-card">
+            <strong>${lc.title}</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">${lc.instructor} • ${lc.time}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">${lc.seats}</span>
+            <button class="${joined ? 'btn-secondary' : 'btn-primary'} btn-mini" data-join-live="${lc.id}" type="button">
+              ${joined ? 'Registered ✓' : 'Register (Demo)'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderInstructors() {
+      $('instructorsGrid').innerHTML = INSTRUCTORS.map((inst) => `
+        <article class="instructor-card">
+          <div class="instructor-top">
+            <img
+              src="${inst.avatar}"
+              alt="${inst.name}"
+              class="instructor-avatar"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'"
+            />
+            <div>
+              <strong>${inst.name}</strong>
+              <div style="font-size:0.8rem; color:var(--text-muted);">${inst.role}</div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary);">${inst.bio}</p>
+          <div style="font-size:0.78rem; color:var(--text-muted);">★ ${inst.rating} • ${inst.students} students • ${inst.courses} courses</div>
+        </article>
+      `).join('');
+    }
+
+    function renderAdminDashboard() {
+      $('adminTotalCourses').textContent = state.courses.length;
+      $('adminOrdersCount').textContent = state.orders.length;
+      $('adminOrdersList').innerHTML = state.orders.length
+        ? state.orders.map((o) => `<div style="padding:8px 0; border-bottom:1px solid var(--border-color);">Order <strong>${o.id}</strong> — $${o.total.toFixed(2)} (${o.count} courses)</div>`).join('')
+        : `<p>No simulated checkout orders completed yet in this browser session.</p>`;
+    }
+
+    function openCourseModal(courseId) {
+      const c = state.courses.find((item) => item.id === courseId);
+      if (!c) return;
+      state.modalCourseId = c.id;
+      $('modalCourseImg').src = c.thumbnail;
+      $('modalCourseImg').alt = c.title;
+      $('modalCourseCat').textContent = `${c.category} • ${c.level} • ${c.language}`;
+      $('modalCourseRating').textContent = `★ ${c.rating} (${c.reviews} reviews)`;
+      $('modalCourseTitle').textContent = c.title;
+      $('modalCourseInstructor').textContent = `${c.instructorName} • ${c.duration} • ${c.lessonsCount} lessons`;
+      $('modalCourseDesc').textContent = c.description;
+      $('modalCoursePrice').textContent = c.isFree ? 'Free' : `$${c.price}`;
+      $('modalWishlistBtn').textContent = state.wishlistIds.includes(c.id) ? '♥ Wishlisted' : '♡ Wishlist';
+      $('courseModalBackdrop').classList.add('open');
+    }
+
+    /* =====================================================================
+       9. EVENT LISTENERS & INITIALIZATION
+       ===================================================================== */
+    function bindEvents() {
+      $('langSelect').addEventListener('change', (e) => {
+        state.lang = e.target.value;
+        applyLanguage();
+        initCategoryControls();
+        renderCatalog();
+      });
+
+      $('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme();
+      });
+
+      $('mobileNavToggle').addEventListener('click', () => {
+        const nav = $('desktopNav');
+        const isHidden = getComputedStyle(nav).display === 'none';
+        nav.style.display = isHidden ? 'flex' : 'none';
+        nav.style.flexDirection = isHidden ? 'column' : '';
+        nav.style.position = isHidden ? 'absolute' : '';
+        nav.style.top = isHidden ? '72px' : '';
+        nav.style.left = isHidden ? '0' : '';
+        nav.style.right = isHidden ? '0' : '';
+        nav.style.background = isHidden ? 'var(--bg-surface)' : '';
+        nav.style.padding = isHidden ? '12px' : '';
+        nav.style.borderBottom = isHidden ? '1px solid var(--border-color)' : '';
+      });
+
+      document.addEventListener('click', (e) => {
+        const wsTab = e.target.closest('[data-view]');
+        if (wsTab) switchView(wsTab.getAttribute('data-view'));
+
+        const catPill = e.target.closest('.cat-pill');
+        if (catPill) {
+          state.category = catPill.getAttribute('data-cat');
+          $('filterCategory').value = state.category;
+          renderCatalog();
+        }
+
+        const detailsEl = e.target.closest('[data-open-details]');
+        if (detailsEl) {
+          $('searchSuggestionsBox').classList.remove('open');
+          openCourseModal(detailsEl.getAttribute('data-open-details'));
+        }
+
+        const wishBtn = e.target.closest('[data-toggle-wish]');
+        if (wishBtn) {
+          const id = wishBtn.getAttribute('data-toggle-wish');
+          const idx = state.wishlistIds.indexOf(id);
+          if (idx === -1) {
+            state.wishlistIds.push(id);
+            showToast('Added to wishlist');
+          } else {
+            state.wishlistIds.splice(idx, 1);
+            showToast('Removed from wishlist');
+          }
+          saveJson(KEYS.wishlist, state.wishlistIds);
+          renderCatalog();
+          if (state.view === 'student') renderStudentDashboard();
+        }
+
+        const addCartBtn = e.target.closest('[data-add-cart]');
+        if (addCartBtn) {
+          const id = addCartBtn.getAttribute('data-add-cart');
+          if (!state.cartIds.includes(id)) state.cartIds.push(id);
+          saveJson(KEYS.cart, state.cartIds);
+          renderCartDrawer();
+          showToast('Course added to cart');
+        }
+
+        const remCartBtn = e.target.closest('[data-remove-cart]');
+        if (remCartBtn) {
+          const id = remCartBtn.getAttribute('data-remove-cart');
+          state.cartIds = state.cartIds.filter((item) => item !== id);
+          saveJson(KEYS.cart, state.cartIds);
+          renderCartDrawer();
+        }
+
+        const enrollFreeBtn = e.target.closest('[data-enroll-free]');
+        if (enrollFreeBtn) {
+          const id = enrollFreeBtn.getAttribute('data-enroll-free');
+          if (!state.enrolledIds.includes(id)) state.enrolledIds.push(id);
+          saveJson(KEYS.enrolled, state.enrolledIds);
+          renderCatalog();
+          showToast('Enrolled in free course');
+        }
+
+        const watchBtn = e.target.closest('[data-watch-course]');
+        if (watchBtn) {
+          state.activeCourseId = watchBtn.getAttribute('data-watch-course');
+          state.activeLessonIdx = 0;
+          switchView('player');
+        }
+
+        const lessonBtn = e.target.closest('[data-lesson-idx]');
+        if (lessonBtn) {
+          state.activeLessonIdx = Number(lessonBtn.getAttribute('data-lesson-idx'));
+          renderPlayer();
+        }
+
+        const joinLiveBtn = e.target.closest('[data-join-live]');
+        if (joinLiveBtn) {
+          const lid = joinLiveBtn.getAttribute('data-join-live');
+          if (!state.registeredLives.includes(lid)) state.registeredLives.push(lid);
+          saveJson(KEYS.registeredLives, state.registeredLives);
+          renderLiveClasses();
+          showToast('Registered for live class (Demo)');
+        }
+      });
+
+      $('courseSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderSearchSuggestions();
+        renderCatalog();
+      });
+
+      $('heroSearchBtn').addEventListener('click', () => {
+        $('searchSuggestionsBox').classList.remove('open');
+        renderCatalog();
+        $('coursesGrid').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      $('heroExploreBtn').addEventListener('click', () => $('coursesGrid').scrollIntoView({ behavior: 'smooth' }));
+      $('heroBecomeTeacherBtn').addEventListener('click', () => switchView('teacher'));
+      $('heroOpenPlayerBtn').addEventListener('click', () => {
+        state.activeCourseId = 'crs-1';
+        state.activeLessonIdx = 0;
+        switchView('player');
+      });
+      $('featuredOpenDetailsBtn').addEventListener('click', () => openCourseModal('crs-2'));
+
+      $('filterCategory').addEventListener('change', (e) => { state.category = e.target.value; renderCatalog(); });
+      $('filterPrice').addEventListener('change', (e) => { state.priceFilter = e.target.value; renderCatalog(); });
+      $('filterLevel').addEventListener('change', (e) => { state.levelFilter = e.target.value; renderCatalog(); });
+      $('filterRating').addEventListener('change', (e) => { state.ratingFilter = Number(e.target.value); renderCatalog(); });
+      $('filterLang').addEventListener('change', (e) => { state.langFilter = e.target.value; renderCatalog(); });
+      $('filterSort').addEventListener('change', (e) => { state.sortBy = e.target.value; renderCatalog(); });
+
+      $('resetCatalogFiltersBtn').addEventListener('click', () => {
+        state.category = 'All';
+        state.priceFilter = 'all';
+        state.levelFilter = 'all';
+        state.ratingFilter = 0;
+        state.langFilter = 'all';
+        state.sortBy = 'popular';
+        state.searchQuery = '';
+        $('courseSearchInput').value = '';
+        $('filterCategory').value = 'All';
+        $('filterPrice').value = 'all';
+        $('filterLevel').value = 'all';
+        $('filterRating').value = '0';
+        $('filterLang').value = 'all';
+        $('filterSort').value = 'popular';
+        renderCatalog();
+      });
+
+      $('cartOpenBtn').addEventListener('click', () => {
+        renderCartDrawer();
+        $('cartDrawer').classList.add('open');
+      });
+      $('closeCartBtn').addEventListener('click', () => $('cartDrawer').classList.remove('open'));
+
+      $('applyCouponBtn').addEventListener('click', () => {
+        const code = $('couponInput').value.trim().toUpperCase();
+        if (code === 'ILMORA20') {
+          state.couponDiscount = 0.2;
+          renderCartDrawer();
+          showToast('20% demo coupon applied');
+        } else {
+          showToast('Try coupon code: ILMORA20');
+        }
+      });
+
+      $('demoCheckoutBtn').addEventListener('click', () => {
+        if (!state.cartIds.length) {
+          showToast('Cart is empty');
+          return;
+        }
+        const items = state.cartIds.map((id) => state.courses.find((c) => c.id === id)).filter(Boolean);
+        const total = Math.max(0, items.reduce((s, c) => s + c.price, 0) * (1 - state.couponDiscount));
+        state.cartIds.forEach((id) => {
+          if (!state.enrolledIds.includes(id)) state.enrolledIds.push(id);
+        });
+        state.orders.unshift({ id: `ORD-${Date.now().toString().slice(-5)}`, total, count: items.length });
+        state.cartIds = [];
+        state.couponDiscount = 0;
+        saveJson(KEYS.cart, state.cartIds);
+        saveJson(KEYS.enrolled, state.enrolledIds);
+        saveJson(KEYS.orders, state.orders);
+        renderCartDrawer();
+        renderCatalog();
+        $('cartDrawer').classList.remove('open');
+        showToast('Demo purchase complete! Courses added to My Learning.');
+      });
+
+      $('closeCourseModalBtn').addEventListener('click', () => $('courseModalBackdrop').classList.remove('open'));
+      $('courseModalBackdrop').addEventListener('click', (e) => {
+        if (e.target === $('courseModalBackdrop')) $('courseModalBackdrop').classList.remove('open');
+      });
+
+      $('modalAddCartBtn').addEventListener('click', () => {
+        if (!state.modalCourseId) return;
+        if (!state.cartIds.includes(state.modalCourseId)) state.cartIds.push(state.modalCourseId);
+        saveJson(KEYS.cart, state.cartIds);
+        renderCartDrawer();
+        $('courseModalBackdrop').classList.remove('open');
+        showToast('Added to cart');
+      });
+
+      $('modalWishlistBtn').addEventListener('click', () => {
+        if (!state.modalCourseId) return;
+        const idx = state.wishlistIds.indexOf(state.modalCourseId);
+        if (idx === -1) state.wishlistIds.push(state.modalCourseId);
+        else state.wishlistIds.splice(idx, 1);
+        saveJson(KEYS.wishlist, state.wishlistIds);
+        $('modalWishlistBtn').textContent = state.wishlistIds.includes(state.modalCourseId) ? '♥ Wishlisted' : '♡ Wishlist';
+        renderCatalog();
+      });
+
+      $('modalWatchNowBtn').addEventListener('click', () => {
+        if (!state.modalCourseId) return;
+        state.activeCourseId = state.modalCourseId;
+        state.activeLessonIdx = 0;
+        $('courseModalBackdrop').classList.remove('open');
+        switchView('player');
+      });
+
+      $('playbackSpeedSelect').addEventListener('change', (e) => {
+        $('courseVideoElement').playbackRate = Number(e.target.value);
+      });
+
+      $('markLessonCompleteBtn').addEventListener('click', () => {
+        const course = state.courses.find((c) => c.id === state.activeCourseId);
+        const lesson = course?.curriculum?.[state.activeLessonIdx];
+        if (!lesson) return;
+        if (!state.completedLessons.includes(lesson.id)) {
+          state.completedLessons.push(lesson.id);
+          saveJson(KEYS.completedLessons, state.completedLessons);
+        }
+        renderPlayer();
+        showToast('Lesson marked completed');
+      });
+
+      $('prevLessonBtn').addEventListener('click', () => {
+        if (state.activeLessonIdx > 0) {
+          state.activeLessonIdx--;
+          renderPlayer();
+        }
+      });
+
+      $('nextLessonBtn').addEventListener('click', () => {
+        const course = state.courses.find((c) => c.id === state.activeCourseId);
+        if (course && state.activeLessonIdx < course.curriculum.length - 1) {
+          state.activeLessonIdx++;
+          renderPlayer();
+        }
+      });
+
+      $('playerSubTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ptab]');
+        if (!btn) return;
+        const tab = btn.getAttribute('data-ptab');
+        document.querySelectorAll('.sub-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.player-tab-pane').forEach((p) => {
+          p.style.display = p.id === `ptab-${tab}` ? 'block' : 'none';
+        });
+      });
+
+      $('saveLessonNoteBtn').addEventListener('click', () => {
+        const course = state.courses.find((c) => c.id === state.activeCourseId);
+        const lesson = course?.curriculum?.[state.activeLessonIdx];
+        if (!lesson) return;
+        state.notes[`${course.id}:${lesson.id}`] = $('lessonNotesTextarea').value;
+        saveJson(KEYS.notes, state.notes);
+        showToast('Lesson note saved');
+      });
+
+      $('qaQuestionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const qText = $('qaQuestionInput').value.trim();
+        if (!qText) return;
+        if (!state.qa[state.activeCourseId]) state.qa[state.activeCourseId] = [];
+        state.qa[state.activeCourseId].unshift({
+          q: qText,
+          a: 'Instructor response demo: Thanks for your question! Check the guided exercise step above.'
+        });
+        saveJson(KEYS.qa, state.qa);
+        $('qaQuestionInput').value = '';
+        renderPlayer();
+        showToast('Question posted');
+      });
+
+      $('printCertificateBtn').addEventListener('click', () => window.print());
+
+      $('createCourseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = $('newCourseTitle').value.trim();
+        if (!title) return;
+        const cat = $('newCourseCategory').value;
+        const bp = CATEGORY_BLUEPRINTS.find((b) => b.cat === cat) || CATEGORY_BLUEPRINTS[0];
+        const price = Number($('newCoursePrice').value) || 0;
+
+        const created = {
+          id: `crs-custom-${Date.now()}`,
+          title,
+          category: cat,
+          instructorId: 'inst-1',
+          instructorName: 'Jasur Rustamov',
+          thumbnail: bp.img,
+          videoUrl: SAMPLE_VIDEOS[0],
+          price,
+          originalPrice: price + 20,
+          isFree: price === 0,
+          bestseller: false,
+          rating: 4.9,
+          reviews: 1,
+          students: 1,
+          duration: '6h 00m',
+          lessonsCount: 4,
+          level: $('newCourseLevel').value,
+          language: $('newCourseLang').value,
+          description: $('newCourseDesc').value.trim() || `${title} — newly published demo course.`,
+          curriculum: [
+            { id: `lc-${Date.now()}-1`, title: '1. Course Overview', duration: '06:00' },
+            { id: `lc-${Date.now()}-2`, title: '2. Hands-On Walkthrough', duration: '12:30' }
+          ]
+        };
+
+        state.courses.unshift(created);
+        saveJson(KEYS.courses, state.courses);
+        $('createCourseForm').reset();
+        renderCatalog();
+        renderTeacherDashboard();
+        showToast('Course published to demo catalog');
+      });
+
+      $('notifOpenBtn').addEventListener('click', () => {
+        $('notifCountDot').classList.add('hidden');
+        showToast('Notifications: New live Q&A session & ILMORA20 coupon active.');
+      });
+    }
+
+    function initApp() {
+      applyTheme();
+      applyLanguage();
+      initCategoryControls();
+      renderCatalog();
+      renderCartDrawer();
+      bindEvents();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
